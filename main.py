@@ -29,6 +29,8 @@ def main():
             order = sorted(range(m), key=w.__getitem__)
         parent = list(range(n))
         size = [1] * n
+        par = parent
+        siz = size
         total = 0
         taken = 0
         need = n - 1
@@ -38,19 +40,19 @@ def main():
             if x == y:
                 continue
             rx = x
-            while parent[rx] != rx:
-                parent[rx] = parent[parent[rx]]
-                rx = parent[rx]
+            while par[rx] != rx:
+                par[rx] = par[par[rx]]
+                rx = par[rx]
             ry = y
-            while parent[ry] != ry:
-                parent[ry] = parent[parent[ry]]
-                ry = parent[ry]
+            while par[ry] != ry:
+                par[ry] = par[par[ry]]
+                ry = par[ry]
             if rx == ry:
                 continue
-            if size[rx] < size[ry]:
+            if siz[rx] < siz[ry]:
                 rx, ry = ry, rx
-            parent[ry] = rx
-            size[rx] += size[ry]
+            par[ry] = rx
+            siz[rx] += siz[ry]
             total += w[i]
             taken += 1
             if taken == need:
